@@ -76,49 +76,15 @@ class Mw():
 
 nb_comb = set([0])
 number = Mw()
-
-# for b in number.buttons:
-#     number.num = "0"
-#     number.num = b()
-#     print(number.num)
-#     nb_comb.add(int(number.num))
-
-# for b1 in number.buttons:
-#     for b2 in number.buttons:
-#         number.num = "0"
-#         number.num = b1()
-#         number.num = b2()
-#         print(number.num)
-#         nb_comb.add(int(number.num))
-
-# for b1 in number.buttons:
-#     for b2 in number.buttons:
-#         for b3 in number.buttons:
-#             number.num = "0"
-#             number.num = b1()
-#             number.num = b2()
-#             number.num = b3()
-#             print(number.num)
-#             nb_comb.add(int(number.num))
-
-def push_button(nb_b: int) -> None:
-    nb_b -= 1
-    init_num = number.num
+new_num = set([0])
+while len(new_num) > 0:
+    num = new_num.pop()
     for b in number.buttons:
-        number.num = init_num
-        n = b()
-        if len(n) <= 4:
-            number.num = n
-            # print(number.num)
+        number.num = str(num)
+        number.num = b()
+        if len(number.num) <= 4 and int(number.num) not in nb_comb:
             nb_comb.add(int(number.num))
-        if nb_b != 0:
-            push_button(nb_b)
-    return()
+            new_num.add(int(number.num))
 
-for nb_button in range(10):
-    print("Nombre de boutons : ", nb_button, "   =>   ", sum(nb_comb))
-    number.num = "0"
-    push_button(nb_button+1)
-
-print(nb_comb)
+# print(nb_comb)
 print(sum(nb_comb))
