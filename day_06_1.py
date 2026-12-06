@@ -1681,7 +1681,24 @@ for i in range(1, side):
                 # print(i, "   :   ", k, "   ", v, "   inter   ", inter_light)
                 break
 
+color_reset = "\033[0m"
+color_inv = "\033[7m"
+
+print(color_inv, end="")
+for j in range(side + 1):
+    print(f"| {j:2} ", end="")
+print(color_reset)
+
 for i in range(side):
+    print(color_inv, end="")
+    print(f"| {i+1:2} ", end="")
+    print(color_reset, end="")
     for j in range(side):
-        print(f"|{"    " if matrix[j][i] == 0 else matrix[j][i]:4}", end="")
+        print("|", end="")
+        if matrix[j][i] in [1, 2 , 3, 2026]:
+            print(color_inv, end="")
+        print(f"{"    " if matrix[j][i] == 0 else matrix[j][i]:4}", end="")
+        if matrix[j][i] in [1, 2 , 3, 2026]:
+            print(color_reset, end="")
     print()
+
