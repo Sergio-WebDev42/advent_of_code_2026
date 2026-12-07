@@ -830,16 +830,24 @@ while len(inst_pro) > 0:
         inst_pro.pop(i)
     elif inst[inst_pro[i]].find("from") != -1:
         xy, fr, l = inst[inst_pro[i]].removeprefix("is ").partition(' from ')
-        if l not in inst.keys() or l in banned:
-            banned.append(inst_pro[i])
-            inst_pro.pop(i)
-        elif l in positions:
+        if l in positions:
             x, y = positions[l]
             from_x, vir, from_y = xy.partition(',')
             x += int(from_x)
             y += int(from_y)
             positions[inst_pro[i]] = (x, y)
             inst_pro.pop(i)
+        # if l not in inst.keys():
+        #     for doublon, arg in inst.items():
+        #         if doublon != inst_pro[i] and arg == inst[inst_pro[i]] and doublon in positions:
+        #             x, y = positions[doublon]
+        #             from_x, vir, from_y = xy.partition(',')
+        #             x += int(from_x)
+        #             y += int(from_y)
+        #             positions[inst_pro[i]] = (x, y)
+        #             inst_pro.pop(i)
+
+        #             l = doublon
         else:
             i += 1
     elif inst[inst_pro[i]].startswith("is between"):
@@ -865,6 +873,7 @@ while len(inst_pro) > 0:
 
 i = 0
 locations: dict[str, list[int]] = dict()
+betweens: dict[str, tuple[str, str]] = dict()
 # positions: dict[str, tuple[int]] = dict()
 for i in range(len(instructions)):
     loc, sp, arg = instructions[i].partition(" ")
@@ -879,6 +888,9 @@ for i in range(len(instructions)):
         if l not in locations:
             locations[l] = list()
         locations[l].append((-int(x), -int(y), loc))
+    elif arg.startswith("is between"):
+        l1, a, l2 = arg.removeprefix("is between ").partition(' and ')
+        betweens[loc] = (l1, l2)
     i += 1
 
 print("len de instructions :   ", len(instructions))
@@ -891,32 +903,49 @@ visited = set()
 origin_x = 0
 origin_y = 0
 origins = [(x, y)]
+paths: list[list[str]] = list()
+paths.append(list(loc))
+starts = False
 arg = ""
 
-while loc not in positions:
-    print("location : ", loc)
-    print("visited : ", visited)
-    for l in locations[loc]:
-        print("---> ", l)
-        x, y, next_loc = l
-        if next_loc in positions:
-            loc = next_loc
-            break
-        if next_loc not in visited:
-            origin_x += x
-            origin_y += y
-            visited.add(next_loc)
-            loc = next_loc
-            break
-    if loc != next_loc:
-        print("Error Pas de chemin à ce Fucking problem !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-        sleep(10)
+# while not starts:
+#     print("location : ", loc)
+#     print("visited : ", visited)
+#     for p in paths:
+#         loc = p[-1]
+#         if loc in positions:
+#             break
+#         if loc in locations:
+#             for l in locations[loc]:
+#                 print("---> ", l)
+#                 x, y, next_loc = l
+#                 if next_loc in positions:
+#                     p.append(next_loc)
+#                     break
+#                 if next_loc not in visited:
+#                     visited.add(next_loc)
+#                     p.append(next_loc)
+#                     break
+#         if loc in betweens:
+#             if betweens[loc][0] in positions:
+#                 p.append(betweens[loc][0])
+#                 visited.add(betweens[loc][0])
+#             if betweens[loc][1] in positions:
+#                 paths.append(list(loc))
+#                 paths[-1].append(betweens[loc][1])
+#                 visited.add(betweens[loc][1])
+#     starts = True
+#     for p in paths:
+#         if p[-1] not in positions:
+#             starts = False
 
 
-x, y = positions[loc]
-Xx = x - origin_x
-Xy = y - origin_y
-print("Fucking position de X : ", (Xx, Xy))
+print(paths)
+
+# x, y = positions[loc]
+# Xx = x - origin_x
+# Xy = y - origin_y
+# print("Fucking position de X : ", (Xx, Xy))
 
 
 
